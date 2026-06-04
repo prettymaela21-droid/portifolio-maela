@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isaro Pretty Maela Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+    color:#333;
+}
+
+/* NAVBAR */
+nav{
+    background:#0f172a;
+    padding:20px 10%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav h2{
+    color:white;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition: color 0.2s ease, border-bottom 0.2s ease;
+}
+
+.nav-links{
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+.nav-link.active,
+.nav-link:hover{
+    color:#38bdf8;
+    border-bottom:2px solid #38bdf8;
+}
+
+.theme-toggle{
+    margin-left:20px;
+    padding:10px 18px;
+    border:1px solid rgba(255,255,255,.25);
+    background:transparent;
+    color:white;
+    border-radius:999px;
+    cursor:pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover{
+    background:rgba(255,255,255,.08);
+}
+
+nav{
+    background:#0f172a;
+    padding:20px 10%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.dark-mode{
+    background:#0f172a;
+    color:#e5e7eb;
+}
+
+.dark-mode nav{
+    background:#111827;
+}
+
+.dark-mode nav ul li a{
+    color:#e5e7eb;
+}
+
+.dark-mode .hero{
+    background:#111827;
+}
+
+.dark-mode .hero-text span,
+.dark-mode .btn{
+    color:white;
+    background:#60a5fa;
+}
+
+.dark-mode .about-text p,
+.dark-mode .project-card p,
+.dark-mode .project-card h3,
+.dark-mode .contact p,
+.dark-mode footer{
+    color:#e5e7eb;
+}
+
+.dark-mode .project-card{
+    background:#1f2937;
+}
+
+.dark-mode .skill{
+    background:#2563eb;
+}
+
+.dark-mode footer{
+    background:#111827;
+}
+
+/* HERO */
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:80px 10%;
+    background:#0f172a;
+    color:white;
+}
+
+.hero-text{
+    width:55%;
+}
+
+.hero-text h1{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+.hero-text span{
+    color:#38bdf8;
+}
+
+.hero-text p{
+    margin:20px 0;
+    line-height:1.7;
+}
+
+.btn{
+    background:#38bdf8;
+    padding:12px 25px;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.hero-image img{
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid #38bdf8;
+}
+
+/* SECTIONS */
+section{
+    padding:70px 10%;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+/* ABOUT */
+.about{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    text-align:center;
+    line-height:1.8;
+    padding:0 20px;
+}
+
+.about-text{
+    max-width:700px;
+}
+
+.about-photos{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(120px, 1fr));
+    gap:15px;
+    width:min(100%, 420px);
+}
+
+.about-photos img{
+    width:100%;
+    border-radius:15px;
+    object-fit:cover;
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+
+/* SKILLS */
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.skill{
+    background:#38bdf8;
+    color:white;
+    padding:10px 20px;
+    border-radius:30px;
+}
+
+/* PROJECTS */
+.projects{
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.project-card{
+    width:320px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.project-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.project-card h3{
+    padding:15px;
+}
+
+.project-card p{
+    padding:0 15px 20px;
+}
+
+/* CONTACT */
+.contact{
+    text-align:center;
+    line-height:2;
+}
+
+/* FOOTER */
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+
+<body>
+
+<nav>
+    <h2>Maela.</h2>
+    <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" type="button">Dark Mode</button>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="hero-text">
+        <h1>Hi, I'm <span>Isaro Pretty Maela</span></h1>
+        <h3>Senior Software Developer</h3>
+
+        <p>
+            Passionate software developer specializing in
+            web development, responsive design, and modern
+            technolo gies such as HTML, CSS, JavaScript,
+            Vue.js, and Node.js.
+        </p>
+
+        <a href="#projects" class="btn">View Projects</a>
+    </div>
+
+    <div class="hero-image">
+        <!-- Replace with your photo -->
+        <img src="image/u.JPEG" alt="Profile Photo">                            
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Me</h2>
+    <div class="about">
+        <div class="about-photos">
+            <img src="image/me.JPEG" alt="Isaro Pretty profile photo">
+        </div>
+        <div class="about-text">
+            <p>
+                I am a creative and dedicated software developer with a passion for building modern, user-friendly applications.
+                I enjoy solving real-world problems through technology, crafting clean interfaces, and writing efficient code.
+                My experience includes responsive web design, full-stack development, and collaboration with cross-functional teams.
+                Outside of work, I love learning new tools, mentoring others, and turning ideas into polished digital experiences.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2>Skills</h2>
+
+    <div class="skills">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Vue.js</div>
+        <div class="skill">Node.js</div>
+        <div class="skill">GitHub</div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2>My Projects</h2>
+
+    <div class="projects">
+
+        <div class="project-card">
+            <img src="image/tourism.jpg" alt="Tourism Website">
+            <h3>Tourism Website</h3>
+            <p>Promotes tourist destinations and attractions in Rwanda.</p>
+        </div>
+
+        <div class="project-card">
+            <img src="image/lib.jpg" alt="Library System">
+            <h3>Library Management System</h3>
+            <p>Manages books, students, borrowing and returns.</p>
+        </div>
+
+        <div class="project-card">
+            <img src="image/study.jpg" alt="Student System">
+            <h3>Student Management System</h3>
+            <p>Tracks student information, attendance and grades.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact Me</h2>
+
+    <div class="contact">
+        <p>Email: prettymaela21@gmail.com</p>
+        <p>Phone: +250 780 852 222</p>
+        <p>Location: Kigali, Rwanda</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Isaro Pretty Maela | Portfolio Website</p>
+</footer>
+
+<script>
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.forEach(item => item.classList.remove('active'));
+            link.classList.add('active');
+        });
+    });
+
+    const themeToggle = document.getElementById('themeToggle');
+    const pageBody = document.body;
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'dark') {
+        pageBody.classList.add('dark-mode');
+        themeToggle.textContent = 'Light Mode';
+    }
+
+    themeToggle.addEventListener('click', () => {
+        const isDark = pageBody.classList.toggle('dark-mode');
+        themeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+</script>
+
+</body>
+</html>
